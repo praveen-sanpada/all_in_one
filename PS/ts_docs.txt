@@ -1,0 +1,152 @@
+🧭 1. TypeScript Fundamentals
+What is TypeScript (JS + static types)
+Compile-time safety; outputs plain JS
+Gradual adoption: start with JSDoc / allowJs
+Types are erased at runtime (no perf cost)
+Strong IDE help (IntelliSense, refactor, go-to-def)
+
+⚙️ 2. Project Setup & Tooling
+Install: npm i -D typescript tsx @types/node
+Init: npx tsc --init
+Scripts: typecheck (noEmit), build, dev
+Bundlers: Vite, esbuild, tsup, SWC
+Type defs: @types/* (DefinitelyTyped)
+
+🔐 3. tsconfig Essentials
+strict: true (enable all strict checks)
+target: ES2020, module: ESNext
+moduleResolution: Bundler or Node
+baseUrl + paths (e.g., @/* → src/*)
+esModuleInterop, skipLibCheck, outDir
+
+🧱 4. Core Types & Interfaces
+Primitives: string | number | boolean | null | undefined
+Objects: type vs interface (extend/merge)
+Optional props: role?: "admin" | "user"
+Readonly props: readonly id: string
+Function types: (a: number) => string
+
+🔀 5. Unions, Intersections & Literals
+Union: type ID = string | number
+Intersection: type Admin = User & Perms
+Literals: "open" | "closed" for exact states
+Discriminated unions: { kind: "ok" | "err" }
+Exhaustive switch with never guard
+
+🧠 6. Type Narrowing & Guards
+Narrow by typeof, in, instanceof
+Custom guard: function isErr(x: unknown): x is Error
+Control flow analysis refines types
+Prefer unknown over any for inputs
+
+🧩 7. Generics (Reusable & Type-Safe)
+Functions: function first<T>(xs: T[]): T | undefined
+Constraints: <T extends { id: string }>
+Generic components/hooks in React
+Preserve types across data pipelines
+
+🧰 8. Utility Types (Built-ins)
+Partial<T>, Required<T>, Readonly<T>
+Pick<T, K>, Omit<T, K>
+Record<K, V>, NonNullable<T>
+Extract<T, U>, Exclude<T, U>
+ReturnType<F>, Parameters<F>, Awaited<T>
+
+📎 9. Key TS Operators
+keyof T → union of property names
+typeof value → get type from value
+as const → literal & readonly inference
+Satisfies: obj satisfies Record<string, number>
+Indexed access: T[K], T["prop"]
+
+🧪 10. Special Types & When to Use
+any → opt-out (avoid; last resort)
+unknown → validate before use (preferred over any)
+never → impossible states; exhaustive checks
+void → no return value
+this typing in class/OO patterns
+
+🏗️ 11. Classes & OOP Touchpoints
+Access modifiers: public, private, protected
+Runtime-private: #field (JS)
+readonly members; getters/setters
+Constructor parameter properties: constructor(public x: number) {}
+Implements/extends interfaces & classes
+
+📦 12. Modules & Imports
+ESM: import x from "…", export function …
+Type-only imports: import type { Foo } from "…"
+CJS interop: enable esModuleInterop
+Path aliases with baseUrl/paths
+
+⚙️ 13. Functions, Overloads & Inference
+Overloads: multiple sigs + single impl
+Contextual typing: callbacks infer param types
+Default params keep types: f(a = 0)
+Narrow return types with unions (Result types)
+
+🧱 14. Runtime Validation (Pair with TS)
+TS checks compile-time only
+Validate external data with Zod/Yup/Valibot
+Pattern: const data = Schema.parse(json)
+Map schema → TS types via z.infer<typeof Schema>
+
+⚛️ 15. React + TS Quick Guide
+.tsx files; type props & events
+React.ReactNode, React.FC (optional)
+useRef<HTMLInputElement>(null)
+Event types: React.ChangeEvent<HTMLInputElement>
+Union props for variants: "primary" | "ghost"
+
+🧵 16. Async, Promises & Fetch
+Promise<T>, async/await with try/catch
+Awaited<T> to unwrap nested promises
+Typed fetch: parse & validate JSON with Zod
+Don’t return any from async utilities
+
+🧑‍🍳 17. Node/Express Typing
+Request<Params, ResBody, ReqBody, Query>
+Middleware types; NextFunction
+Error handlers typed explicitly
+Env typing: create env.d.ts or runtime schema
+
+🧭 18. DX Patterns & Tips
+Enable "strict": true early
+Prefer unions + discriminators over enums
+Use unknown for untrusted inputs
+Encapsulate types in @/types or @/domain
+Write tiny type guards for recurring shapes
+
+🔧 19. Migration from JS → TS
+Install TS, init tsconfig.json
+allowJs: true, convert file-by-file
+Add @types/* for libs as needed
+Start with domain models & utils
+Add runtime validation at boundaries
+
+🛡️ 20. Common Gotchas
+Don’t confuse runtime checks with types
+Avoid any cascades; they spread
+Keep as assertions rare (smell test)
+Use exact string literals over loose strings
+Check strictNullChecks & handle undefined
+
+📚 21. Example Snippets (Ultra-Short)
+Discriminated Result:
+type R<T> = { t: "ok"; data: T } | { t: "err"; msg: string };
+function get<T>(r: R<T>) { return r.t === "ok" ? r.data : null; }
+Generic Picker:
+function pick<T, K extends keyof T>(o: T, k: K[]): Pick<T, K> {
+  const out = {} as Pick<T, K>;
+  for (const key of k) out[key] = o[key];
+  return out;
+}
+Guard + Narrow:
+function isStr(x: unknown): x is string { return typeof x === "string"; }
+
+💡 22. Quick “Good Defaults”
+Use Vite + React + TS for frontends
+Use tsup/tsx for libs/CLIs
+strict, skipLibCheck, esModuleInterop
+baseUrl: ".", paths: { "@/*": ["src/*"] }
+Prettier + ESLint TS plugin for consistency
